@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>未来现金流水库</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="stage-panel" aria-label="未来现金流水库 3D 场景">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <p>未来现金流水库</p>
+            <h1>资产不是数字，是会向未来生活注水的泉眼。</h1>
+          </div>
+        </div>
+        <canvas id="reservoir-scene"></canvas>
+        <div class="coverage-banner" id="coverageBanner">
+          <span>被动现金流覆盖线</span>
+          <strong id="coverageText">0%</strong>
+        </div>
+        <div class="timeline">
+          <div class="timeline-labels">
+            <span>现在</span>
+            <span>5 年</span>
+            <span>10 年</span>
+            <span>娃上大学</span>
+            <span>退休</span>
+          </div>
+          <input id="yearSlider" type="range" min="0" max="25" value="10" step="1" aria-label="时间轴" />
+        </div>
+      </section>
+
+      <aside class="control-panel" aria-label="现金流控制台">
+        <div class="panel-section summary">
+          <p class="eyebrow">核心问题</p>
+          <h2>我的资产产生的现金流，什么时候能覆盖我的生活？</h2>
+          <div class="metric-row">
+            <span>目标年份</span>
+            <strong id="yearText">10 年后</strong>
+          </div>
+          <div class="metric-row">
+            <span>被动现金流</span>
+            <strong id="incomeText">-</strong>
+          </div>
+          <div class="metric-row">
+            <span>家庭支出</span>
+            <strong id="expenseText">-</strong>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title">
+            <h3>拖资产进水库</h3>
+            <button id="resetAssets" type="button" class="ghost-button">重置</button>
+          </div>
+          <div class="asset-grid" id="assetLibrary"></div>
+        </div>
+
+        <div class="panel-section two-col">
+          <label>
+            <span>每月结余</span>
+            <input id="monthlySaving" type="number" min="0" step="1000" value="10000" />
+          </label>
+          <label>
+            <span>每月支出</span>
+            <input id="monthlyExpense" type="number" min="0" step="1000" value="26000" />
+          </label>
+        </div>
+
+        <div class="panel-section">
+          <label class="switch-row">
+            <input id="reinvestToggle" type="checkbox" checked />
+            <span class="switch-track"></span>
+            <span>分红继续复投</span>
+          </label>
+        </div>
+
+        <div class="panel-section">
+          <h3>扔入风险卡片</h3>
+          <div class="risk-grid" id="riskCards"></div>
+        </div>
+
+        <div class="panel-section">
+          <h3>再平衡</h3>
+          <button id="rebalanceButton" type="button" class="primary-button">把过高资产塔换到现金池</button>
+          <p class="hint" id="rebalanceHint">当资产塔很高但水管偏细时，说明价格涨了，现金流没同步变强。</p>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
